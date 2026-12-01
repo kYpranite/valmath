@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ValMath: the math behind VALORANT</title>
+<meta name="description" content="Educational data-science YouTube project studying VALORANT through rank, aim, map geography and economy data.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="logo">Val<span>Math</span></div>
+  <nav>
+    <a href="#research">Research</a>
+    <a href="#visualizations">Examples</a>
+    <a href="#methodology">Methodology</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="terms.html">Terms</a>
+  </nav>
+</header>
+
+<main>
+  <section id="home">
+    <span class="tag">Educational research project</span>
+    <h1>The math behind VALORANT.</h1>
+    <p class="tagline">
+      ValMath is a project I'm running on my own, using statistics and ranked match data to dig
+      into questions VALORANT players argue about in chat and voice comms. First up is Vandal vs.
+      Phantom. I'm a Computer Science student at UCLA doing this on the side, not a company.
+    </p>
+    <p>
+      <a class="btn" href="#research">See the first study</a>
+      <a class="btn secondary" href="#youtube">YouTube channel</a>
+    </p>
+  </section>
+
+  <section id="research">
+    <h2>Research preview: Vandal vs. Phantom</h2>
+    <p>
+      Riot designed the two rifles to be close to equal on average across the whole player base.
+      That doesn't tell you much about your next ranked game on Bind as a Diamond player holding
+      an angle with a full buy. The study asks a narrower question:
+    </p>
+    <div class="panel">
+      <strong>Can we predict which rifle performs better for a given player, on a given map,
+      against a given round economy, and how much does each factor actually matter?</strong>
+    </div>
+    <p>
+      Four factors go into it:
+    </p>
+    <ul>
+      <li><strong>Rank.</strong> Do cross-rifle outcomes differ by skill level, and do higher-rank
+        players simply take different fights on the same map?</li>
+      <li><strong>Historical aim.</strong> Weapon-specific headshot rate, computed from a player's
+        prior 30 to 60 days of matches, never from the match being evaluated. That keeps the stat
+        from leaking the outcome it's supposed to predict.</li>
+      <li><strong>Map geography.</strong> Engagement distances, site-by-site differences, and how
+        those interact with rank.</li>
+      <li><strong>Round economy.</strong> Full buys, force buys, anti-ecos, and armor. A rifle's
+        edge may not hold the same way across buy types.</li>
+    </ul>
+    <p class="muted">
+      I'm not assuming either rifle wins, or that headshot rate favors one weapon, or that there's
+      some universal threshold. If the data says it barely matters, or that it depends and here's
+      by how much, that's what goes in the video.
+    </p>
+  </section>
+
+  <section id="visualizations">
+    <h2>Example visualizations</h2>
+    <p class="muted">
+      No ranked data has been collected yet; API access is still pending. The charts below use
+      made-up numbers just to show the kind of chart the finished study will produce. None of
+      these numbers are real or measured.
+    </p>
+
+    <div class="grid">
+      <div class="panel">
+        <div class="chart-tag">Made-up numbers, not real data</div>
+        <h3>Phantom kill share by rank (example)</h3>
+        <svg class="chart" viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+          <line x1="30" y1="150" x2="300" y2="150" stroke="#444" stroke-width="1"/>
+          <line x1="30" y1="10" x2="30" y2="150" stroke="#444" stroke-width="1"/>
+          <line x1="30" y1="80" x2="300" y2="80" stroke="#555" stroke-dasharray="3,3" stroke-width="1"/>
+          <text x="2" y="83" fill="#9aa3af" font-size="9">50%</text>
+          <g fill="#ff4655">
+            <rect x="45" y="70" width="26" height="80"/>
+            <rect x="90" y="60" width="26" height="90"/>
+            <rect x="135" y="75" width="26" height="75"/>
+            <rect x="180" y="55" width="26" height="95"/>
+            <rect x="225" y="65" width="26" height="85"/>
+          </g>
+          <text x="58" y="165" fill="#9aa3af" font-size="9" text-anchor="middle">Iron</text>
+          <text x="103" y="165" fill="#9aa3af" font-size="9" text-anchor="middle">Silver</text>
+          <text x="148" y="165" fill="#9aa3af" font-size="9" text-anchor="middle">Gold</text>
+          <text x="193" y="165" fill="#9aa3af" font-size="9" text-anchor="middle">Plat</text>
+          <text x="238" y="165" fill="#9aa3af" font-size="9" text-anchor="middle">Diamond+</text>
+        </svg>
+      </div>
+
+      <div class="panel">
+        <div class="chart-tag">Made-up numbers, not real data</div>
+        <h3>Engagement distance distribution (example)</h3>
+        <svg class="chart" viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+          <line x1="30" y1="150" x2="300" y2="150" stroke="#444" stroke-width="1"/>
+          <line x1="30" y1="10" x2="30" y2="150" stroke="#444" stroke-width="1"/>
+          <polyline points="30,140 55,120 80,90 105,55 130,40 155,60 180,85 205,110 230,130 255,142 280,148"
+            fill="none" stroke="#e1a55e" stroke-width="2"/>
+          <text x="15" y="160" fill="#9aa3af" font-size="9">0m</text>
+          <text x="270" y="160" fill="#9aa3af" font-size="9">40m</text>
+        </svg>
+      </div>
+
+      <div class="panel">
+        <div class="chart-tag">Made-up numbers, not real data</div>
+        <h3>Outcome vs. historical HS% (example)</h3>
+        <svg class="chart" viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+          <line x1="30" y1="150" x2="300" y2="150" stroke="#444" stroke-width="1"/>
+          <line x1="30" y1="10" x2="30" y2="150" stroke="#444" stroke-width="1"/>
+          <circle cx="55" cy="120" r="3" fill="#ff4655"/>
+          <circle cx="80" cy="110" r="3" fill="#ff4655"/>
+          <circle cx="100" cy="100" r="3" fill="#ff4655"/>
+          <circle cx="130" cy="95" r="3" fill="#e1a55e"/>
+          <circle cx="150" cy="90" r="3" fill="#e1a55e"/>
+          <circle cx="175" cy="75" r="3" fill="#e1a55e"/>
+          <circle cx="200" cy="65" r="3" fill="#ff4655"/>
+          <circle cx="225" cy="55" r="3" fill="#ff4655"/>
+          <circle cx="250" cy="45" r="3" fill="#e1a55e"/>
+          <circle cx="275" cy="40" r="3" fill="#e1a55e"/>
+          <line x1="30" y1="130" x2="290" y2="35" stroke="#777" stroke-width="1" stroke-dasharray="4,4"/>
+        </svg>
+      </div>
+
+      <div class="panel">
+        <div class="chart-tag">Made-up numbers, not real data</div>
+        <h3>Rifle advantage by economy (example)</h3>
+        <svg class="chart" viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+          <line x1="30" y1="90" x2="300" y2="90" stroke="#555" stroke-width="1" stroke-dasharray="3,3"/>
+          <line x1="30" y1="10" x2="30" y2="150" stroke="#444" stroke-width="1"/>
+          <line x1="30" y1="150" x2="300" y2="150" stroke="#444" stroke-width="1"/>
+          <g>
+            <rect x="45" y="75" width="26" height="15" fill="#e1a55e"/>
+            <rect x="90" y="60" width="26" height="30" fill="#e1a55e"/>
+            <rect x="135" y="90" width="26" height="25" fill="#ff4655"/>
+            <rect x="180" y="90" width="26" height="40" fill="#ff4655"/>
+            <rect x="225" y="70" width="26" height="20" fill="#e1a55e"/>
+          </g>
+          <text x="58" y="165" fill="#9aa3af" font-size="9" text-anchor="middle">Eco</text>
+          <text x="103" y="165" fill="#9aa3af" font-size="9" text-anchor="middle">Force</text>
+          <text x="148" y="165" fill="#9aa3af" font-size="9" text-anchor="middle">Full</text>
+          <text x="193" y="165" fill="#9aa3af" font-size="9" text-anchor="middle">Anti-eco</text>
+          <text x="238" y="165" fill="#9aa3af" font-size="9" text-anchor="middle">Bonus</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section id="methodology">
+    <h2>Methodology</h2>
+    <p>
+      The study will use Riot's official VALORANT API (<code>VAL-MATCH-V1</code> and
+      <code>VAL-CONTENT-V1</code>), applied for through Riot's developer portal, rather than any
+      unofficial or scraped source. Planned approach:
+    </p>
+    <ul>
+      <li>Collect ranked competitive match data for ordinary players across ranks, not
+        professional or VCT data.</li>
+      <li>Use persistent pseudonymous player identifiers only to compute each player's own rolling
+        30 to 60 day weapon-specific headshot statistics, calculated strictly before the match
+        being evaluated.</li>
+      <li>Join match, round, kill, damage and economy records to build per-round and per-kill
+        analysis tables.</li>
+      <li>Publish only anonymous, aggregated results: charts, model summaries, and effect sizes.
+        No individual player profiles, tracking, or opponent-scouting data.</li>
+      <li>If a factor doesn't matter much, or the data doesn't support a clean answer, the video
+        says that instead of forcing a conclusion.</li>
+    </ul>
+    <p class="muted">
+      No player data has been collected yet. API access is currently pending Riot's approval
+      process.
+    </p>
+  </section>
+
+  <section id="youtube">
+    <h2>YouTube channel</h2>
+    <p>The ValMath YouTube channel is launching soon with the first video on Vandal vs. Phantom.</p>
+    <p class="muted">Check back here for the link once it's live.</p>
+  </section>
+</main>
+
+<footer>
+  <p>
+    ValMath is an independent educational project and is not affiliated with, endorsed by, or
+    sponsored by Riot Games. VALORANT is a trademark of Riot Games, Inc.
+  </p>
+  <p><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a></p>
+</footer>
+</body>
+</html>
